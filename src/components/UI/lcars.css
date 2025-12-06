@@ -1,0 +1,220 @@
+/* LCARS Design System Styles */
+
+:root {
+  /* Core LCARS palette */
+  --lcars-bg: #000000;
+  --lcars-ink: #e6e6e6;
+  --lcars-ink-dim: #bdbdbd;
+  --lcars-divider: #1c1c1c;
+  --lcars-orange: #ff9c4a;
+  --lcars-peach: #ffb27f;
+  --lcars-salmon: #ff7f6e;
+  --lcars-lilac: #c9a7ff;
+  --lcars-violet: #8e7fff;
+  --lcars-cyan: #6fd2ff;
+  --lcars-blue: #2b9aff;
+  --lcars-gold: #f7d26a;
+  --lcars-rose: #ff6fb3;
+
+  /* Shape metrics */
+  --lcars-radius-xl: 24px;
+  --lcars-radius-lg: 16px;
+  --lcars-gap: 8px;
+  --lcars-pad: 12px;
+
+  /* Typography */
+  --lcars-font: 'Microgramma', system-ui, sans-serif;
+  --lcars-font-size: 10px;
+  --lcars-letter: 0.08em;
+}
+
+/* Base LCARS Components */
+
+.lcars-rail {
+  display: flex;
+  gap: var(--lcars-gap);
+  align-items: stretch;
+}
+
+.lcars-panel {
+  background: #000;
+  border-radius: var(--lcars-radius-xl);
+  padding: calc(var(--lcars-pad) * 2);
+  border: 1px solid var(--lcars-divider);
+}
+
+.lcars-band {
+  border-radius: 0 var(--lcars-radius-xl) var(--lcars-radius-xl) 0;
+  display: flex;
+  align-items: center;
+  padding: 1em 1.4em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--lcars-letter);
+  color: #000;
+  font-size: var(--lcars-font-size);
+  transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.lcars-band.left-cap {
+  border-radius: var(--lcars-radius-xl) 0 0 var(--lcars-radius-xl);
+}
+
+.lcars-band:hover {
+  opacity: 0.9;
+}
+
+.lcars-band:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.lcars-pill {
+  border-radius: 999px;
+  padding: 1em 1.4em;
+  text-transform: uppercase;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  letter-spacing: var(--lcars-letter);
+  color: #000;
+  font-size: var(--lcars-font-size);
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+
+.lcars-pill:hover {
+  opacity: 0.9;
+}
+
+.lcars-pill:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.lcars-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.lcars-readout {
+  background: #0b0b0b;
+  border-radius: var(--lcars-radius-lg);
+  padding: 1em 1.2em;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--lcars-divider);
+  color: var(--lcars-ink);
+  font-size: var(--lcars-font-size);
+}
+
+/* Color Utilities */
+
+.bg-orange { background: var(--lcars-orange); }
+.bg-peach { background: var(--lcars-peach); }
+.bg-salmon { background: var(--lcars-salmon); }
+.bg-lilac { background: var(--lcars-lilac); }
+.bg-violet { background: var(--lcars-violet); }
+.bg-cyan { background: var(--lcars-cyan); }
+.bg-blue { background: var(--lcars-blue); }
+.bg-gold { background: var(--lcars-gold); }
+.bg-rose { background: var(--lcars-rose); }
+
+/* LcarsInput Styles */
+
+.lcars-input {
+  background: #0b0b0b;
+  border: 1px solid var(--lcars-cyan);
+  border-radius: var(--lcars-radius-lg);
+  padding: 1em 1.2em;
+  color: var(--lcars-ink);
+  font-family: var(--lcars-font);
+  font-size: var(--lcars-font-size);
+  letter-spacing: var(--lcars-letter);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+  width: 100%;
+}
+
+.lcars-input:focus {
+  outline: none;
+  border-color: var(--lcars-orange);
+  box-shadow: 0 0 8px var(--lcars-orange);
+}
+
+.lcars-input::placeholder {
+  color: var(--lcars-ink-dim);
+}
+
+/* Disabled State for LcarsPill */
+
+.lcars-pill:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Semantic Color Classes for LcarsPill */
+
+.lcars-pill.danger {
+  background: var(--lcars-salmon);
+}
+
+.lcars-pill.success {
+  background: var(--lcars-cyan);
+}
+
+.lcars-pill.warning {
+  background: var(--lcars-gold);
+}
+
+/* Backdrop Utility for Modals */
+
+.lcars-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 200ms ease-out;
+  z-index: 1000;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* LCARS Scrollbar Styling */
+
+.lcars-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.lcars-scrollbar::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+}
+
+.lcars-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--lcars-violet);
+  border-radius: 8px;
+}
+
+.lcars-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--lcars-cyan);
+}
+
+/* Accessibility - Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .lcars-pill,
+  .lcars-band,
+  .lcars-input {
+    transition: none;
+  }
+
+  .lcars-backdrop {
+    animation: none;
+  }
+}
+

@@ -1,0 +1,69 @@
+.promotion-overlay-backdrop {
+  align-items: center;
+  justify-content: center;
+}
+
+.promotion-overlay {
+  width: min(600px, 90vw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcars-gap);
+}
+
+.promotion-overlay.forced {
+  box-shadow: 0 0 16px var(--lcars-gold);
+}
+
+.promotion-band {
+  align-self: stretch;
+}
+
+.promotion-copy {
+  color: var(--lcars-ink);
+  letter-spacing: var(--lcars-letter);
+  text-transform: uppercase;
+  font-size: 12px;
+  text-align: center;
+}
+
+.promotion-choices {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--lcars-gap);
+}
+
+.promotion-pill {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.promotion-symbol {
+  font-size: 36px;
+  line-height: 1;
+}
+
+.promotion-label {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.promotion-key {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.promotion-hint {
+  text-align: center;
+  color: var(--lcars-ink-dim);
+  font-size: 11px;
+  letter-spacing: var(--lcars-letter);
+}
+
+@media (max-width: 600px) {
+  .promotion-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

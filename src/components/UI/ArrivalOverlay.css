@@ -1,0 +1,42 @@
+.arrival-overlay {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 205;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.arrival-panel {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: auto;
+  padding: 0;
+}
+
+.arrival-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--lcars-gap);
+  padding: var(--lcars-gap) 6px;
+  width: max-content;
+}
+
+.arrival-band {
+  width: 100%;
+  padding: 0.6em 0.8em;
+}
+
+.arrival-options {
+  display: flex;
+  gap: var(--lcars-gap);
+  padding: 0;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  white-space: nowrap;
+}

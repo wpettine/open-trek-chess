@@ -1,0 +1,65 @@
+.castle-controls {
+  position: fixed;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  z-index: 210;
+}
+
+.castle-panel {
+  min-width: 280px;
+  gap: var(--lcars-gap);
+}
+
+.castle-band {
+  width: 100%;
+}
+
+.castle-subtitle {
+  color: var(--lcars-ink-dim);
+  letter-spacing: var(--lcars-letter);
+  text-transform: uppercase;
+  font-size: 11px;
+}
+
+.castle-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--lcars-gap);
+}
+
+.castle-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--lcars-gap);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.castle-option.hovered {
+  box-shadow: 0 0 12px var(--lcars-cyan);
+  transform: translateX(-2px);
+}
+
+.castle-label {
+  color: var(--lcars-ink);
+  font-weight: 700;
+  letter-spacing: var(--lcars-letter);
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.castle-notation {
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lcars-cyan);
+}
+
+.castle-info {
+  color: var(--lcars-ink-dim);
+  font-size: 11px;
+  letter-spacing: var(--lcars-letter);
+  text-align: center;
+}

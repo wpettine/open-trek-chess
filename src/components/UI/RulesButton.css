@@ -1,0 +1,18 @@
+/* Rules Button - Bottom Left Widget */
+
+.rules-button-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 100;
+}
+
+.rules-button-container .lcars-pill {
+  padding: 1.2em 2em;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.rules-button-container .lcars-pill:hover {
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.4);
+}
+

@@ -1,0 +1,60 @@
+/* Turn indicator at top */
+.game-status.turn-indicator {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Centered alerts */
+.game-status-alert {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  max-width: 500px;
+}
+
+.game-status-alert.check {
+  top: 72px;
+  transform: translateX(-50%);
+  left: 50%;
+}
+
+.game-status-alert.error {
+  cursor: pointer;
+  animation: slideIn 0.3s ease-out;
+}
+
+.game-status-alert.check .lcars-panel {
+  background: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Alert content styling */
+.alert-content {
+  color: var(--lcars-ink);
+  padding: 12px 0;
+  text-align: center;
+  font-size: 16px;
+  font-family: var(--lcars-font);
+  letter-spacing: var(--lcars-letter);
+}
