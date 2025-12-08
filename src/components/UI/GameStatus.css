@@ -38,6 +38,25 @@
   box-shadow: none;
 }
 
+/* Top-aligned banner (e.g., promotions pending) */
+.game-status-banner {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 205;
+  display: inline-flex;
+  width: calc(100% - 32px);
+  max-width: 520px;
+}
+
+.game-status-banner .promotion-banner-panel {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
 @keyframes slideIn {
   from {
     opacity: 0;

@@ -91,8 +91,8 @@ export function GameStatus() {
       )}
 
       {!promotionPending && deferredPromotions.length > 0 && (
-        <div className="game-status-alert promotion-deferred">
-          <LcarsPanel>
+        <div className="game-status-banner promotion-deferred">
+          <LcarsPanel className="promotion-banner-panel">
             <LcarsBand label="PROMOTIONS PENDING" color="var(--lcars-blue)" />
             <div className="alert-content">
               {deferredPromotions.length} pawn{deferredPromotions.length > 1 ? 's' : ''} awaiting promotion
