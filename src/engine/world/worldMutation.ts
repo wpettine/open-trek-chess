@@ -331,12 +331,32 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
 
   // Check only the specific squares where passenger pieces would land
   for (const passenger of passengerPieces) {
-    const destinationSquare = {
-      file: passenger.file + fileOffsetCells,
-      rank: passenger.rank + rankOffsetCells,
-    };
+    let destinationSquare: { file: number; rank: number };
 
-    debugLog('worldMutation', `[validateVerticalShadow] Passenger ${passenger.type} would move to (${destinationSquare.file}, ${destinationSquare.rank})`);
+    // Apply rotation if specified
+    const applyRotation = context.rotate || context.arrivalChoice === 'rot180';
+    if (applyRotation) {
+      // Calculate relative position within the source board
+      const relativeFile = passenger.file - fromPin.fileOffset;
+      const relativeRank = passenger.rank - fromPin.rankOffset;
+
+      // Apply 180° rotation
+      const rotated = rotatePassenger180(relativeFile, relativeRank);
+
+      // Translate to destination board
+      destinationSquare = {
+        file: toPin.fileOffset + rotated.newRelativeFile,
+        rank: toPin.rankOffset + rotated.newRelativeRank,
+      };
+    } else {
+      // Identity transformation (no rotation)
+      destinationSquare = {
+        file: passenger.file + fileOffsetCells,
+        rank: passenger.rank + rankOffsetCells,
+      };
+    }
+
+    debugLog('worldMutation', `[validateVerticalShadow] Passenger ${passenger.type} would move to (${destinationSquare.file}, ${destinationSquare.rank}) [rotation: ${applyRotation}]`);
 
     const blockingPiece = context.pieces.find(p => {
       if (p.file !== destinationSquare.file || p.rank !== destinationSquare.rank) {

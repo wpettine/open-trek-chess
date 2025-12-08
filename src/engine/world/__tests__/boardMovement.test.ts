@@ -678,3 +678,103 @@ describe('User KL2→KL3 Scenario', () => {
     expect(result.isValid).toBe(true);
   });
 });
+import { describe, it, expect } from 'vitest';
+import { validateBoardMove } from '../worldMutation';
+import type { BoardMoveContext } from '../worldMutation';
+import type { Piece } from '../../../store/gameStore';
+import { createChessWorld } from '../worldBuilder';
+
+describe('Rotation Blocking Test', () => {
+  const mockWorld = createChessWorld();
+  
+  it('should ALLOW KL2→KL3 identity when white at e4KL2, black at d3N', () => {
+    const whitePiece: Piece = {
+      id: 'white',
+      type: 'pawn',
+      color: 'white',
+      file: 5, // e
+      rank: 4,
+      level: 'WKL',
+      hasMoved: false,
+    };
+
+    const blackPiece: Piece = {
+      id: 'black',
+      type: 'pawn',
+      color: 'black',
+      file: 4, // d
+      rank: 3,
+      level: 'N',
+      hasMoved: false,
+    };
+
+    const context: BoardMoveContext = {
+      boardId: 'WKL',
+      fromPinId: 'KL2',
+      toPinId: 'KL3',
+      rotate: false,
+      arrivalChoice: 'identity',
+      pieces: [whitePiece, blackPiece],
+      world: mockWorld,
+      attackBoardPositions: {
+        WQL: 'QL1',
+        WKL: 'KL2',
+        BQL: 'QL6',
+        BKL: 'KL6',
+      },
+      currentTurn: 'white',
+    };
+
+    const result = validateBoardMove(context);
+    console.log('Identity result:', result);
+    expect(result.isValid).toBe(true);
+  });
+
+  it('should BLOCK KL2→KL3 rotation when white at e4KL2, black at d3N', () => {
+    const whitePiece: Piece = {
+      id: 'white',
+      type: 'pawn',
+      color: 'white',
+      file: 5, // e = file 5
+      rank: 4,
+      level: 'WKL',
+      hasMoved: false,
+    };
+
+    const blackPiece: Piece = {
+      id: 'black',
+      type: 'pawn',
+      color: 'black',
+      file: 4, // d = file 4
+      rank: 3,
+      level: 'N',
+      hasMoved: false,
+    };
+
+    const context: BoardMoveContext = {
+      boardId: 'WKL',
+      fromPinId: 'KL2',
+      toPinId: 'KL3',
+      rotate: false,
+      arrivalChoice: 'rot180',
+      pieces: [whitePiece, blackPiece],
+      world: mockWorld,
+      attackBoardPositions: {
+        WQL: 'QL1',
+        WKL: 'KL2',
+        BQL: 'QL6',
+        BKL: 'KL6',
+      },
+      currentTurn: 'white',
+    };
+
+    const result = validateBoardMove(context);
+    console.log('Rotation result:', result);
+    
+    // With rotation, white piece at e4 (file 5, rank 4) on KL2
+    // becomes d3 (file 4, rank 3) on KL3
+    // This overlaps with black at d3N, so should block
+    expect(result.isValid).toBe(false);
+    expect(result.reason).toContain('shadow');
+  });
+});
