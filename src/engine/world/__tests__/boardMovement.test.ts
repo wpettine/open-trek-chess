@@ -621,3 +621,60 @@ describe('Board Movement Validation', () => {
     });
   });
 });
+import { describe, it, expect } from 'vitest';
+import { validateBoardMove } from '../worldMutation';
+import type { BoardMoveContext } from '../worldMutation';
+import type { Piece } from '../../../store/gameStore';
+import { createChessWorld } from '../worldBuilder';
+
+describe('User KL2→KL3 Scenario', () => {
+  const mockWorld = createChessWorld();
+  
+  it('should ALLOW KL2→KL3 when white at e4KL2, black at d3N (no passenger overlap)', () => {
+    // White piece at e4KL2 (file 5, rank 4)
+    const whitePiece: Piece = {
+      id: 'white-piece',
+      type: 'pawn',
+      color: 'white',
+      file: 5, // e
+      rank: 4,
+      level: 'WKL',
+      hasMoved: false,
+    };
+
+    // Black piece at d3N (file 4, rank 3) - would block d3KL3, but passenger moves to e2KL3
+    const blackPiece: Piece = {
+      id: 'black-piece',
+      type: 'pawn',
+      color: 'black',
+      file: 4, // d
+      rank: 3,
+      level: 'N',
+      hasMoved: false,
+    };
+
+    const context: BoardMoveContext = {
+      boardId: 'WKL',
+      fromPinId: 'KL2',
+      toPinId: 'KL3',
+      rotate: false,
+      pieces: [whitePiece, blackPiece],
+      world: mockWorld,
+      attackBoardPositions: {
+        WQL: 'QL1',
+        WKL: 'KL2',
+        BQL: 'QL6',
+        BKL: 'KL6',
+      },
+      currentTurn: 'white',
+    };
+
+    const result = validateBoardMove(context);
+    console.log('Result:', result);
+    
+    // White piece moves from e4 to e2 (file 5, rank 4 → file 5, rank 2)
+    // Black piece at d3 (file 4, rank 3) doesn't overlap with e2
+    // Should allow the move
+    expect(result.isValid).toBe(true);
+  });
+});

@@ -315,37 +315,44 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
     return { isValid: true };
   }
 
+  const fromPin = PIN_POSITIONS[context.fromPinId];
   const toPin = PIN_POSITIONS[context.toPinId];
 
-  if (!toPin) {
-    return { isValid: false, reason: 'Invalid destination pin' };
+  if (!fromPin || !toPin) {
+    return { isValid: false, reason: 'Invalid pin' };
   }
 
-  const destinationSquares = getBoardSquaresForBoardAtPin(context.boardId, context.toPinId);
+  const fileOffsetCells = toPin.fileOffset - fromPin.fileOffset;
+  const rankOffsetCells = toPin.rankOffset - fromPin.rankOffset;
   const destinationZHeight = toPin.zHeight;
 
   debugLog('worldMutation', `[validateVerticalShadow] Moving ${context.boardId} from ${context.fromPinId} to ${context.toPinId}`);
-  debugLog('worldMutation', `[validateVerticalShadow] Destination squares:`, destinationSquares);
-  debugLog('worldMutation', `[validateVerticalShadow] Checking ${context.pieces.length} pieces for vertical shadow`);
+  debugLog('worldMutation', `[validateVerticalShadow] Passengers:`, passengerPieces.map(p => `${p.type}@(${p.file},${p.rank})`));
 
-  for (const square of destinationSquares) {
+  // Check only the specific squares where passenger pieces would land
+  for (const passenger of passengerPieces) {
+    const destinationSquare = {
+      file: passenger.file + fileOffsetCells,
+      rank: passenger.rank + rankOffsetCells,
+    };
+
+    debugLog('worldMutation', `[validateVerticalShadow] Passenger ${passenger.type} would move to (${destinationSquare.file}, ${destinationSquare.rank})`);
+
     const blockingPiece = context.pieces.find(p => {
-      if (p.file !== square.file || p.rank !== square.rank) {
+      if (p.file !== destinationSquare.file || p.rank !== destinationSquare.rank) {
         return false;
       }
 
       debugLog('worldMutation', `[validateVerticalShadow] Found piece at same (file,rank): ${p.type} at (${p.file}, ${p.rank}, ${p.level})`);
-      debugLog('worldMutation', `[validateVerticalShadow] Checking square (${square.file}, ${square.rank})`);
 
-      
       if (p.type === 'knight') {
         return false;
       }
-      
+
       if (p.level === context.boardId) {
         return false;
       }
-      
+
       const pieceLevel = p.level;
 
       // Vertical shadow rule: any piece at the same (file, rank) blocks movement,
@@ -365,13 +372,14 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
       const pieceZHeight = piecePin.zHeight;
       return pieceZHeight === destinationZHeight;
     });
-    
+
     if (blockingPiece) {
       const fileNames = ['z', 'a', 'b', 'c', 'd', 'e'];
       const fileName = fileNames[blockingPiece.file] || '?';
-      return { 
-        isValid: false, 
-        reason: `Vertical shadow: ${blockingPiece.type} at ${fileName}${blockingPiece.rank}${blockingPiece.level} blocks board placement` 
+      const destFileName = fileNames[destinationSquare.file] || '?';
+      return {
+        isValid: false,
+        reason: `Vertical shadow: ${passenger.type} cannot move to ${destFileName}${destinationSquare.rank}${context.boardId} - blocked by ${blockingPiece.type} at ${fileName}${blockingPiece.rank}${blockingPiece.level}`
       };
     }
   }
