@@ -11,9 +11,9 @@ export type DebugTopic =
 
 const DEBUG_FLAGS: Record<DebugTopic, boolean> = {
   gameStore: true,
-  moveValidation: true,
+  moveValidation: false,
   castleValidation: false,
-  pathValidation: true,
+  pathValidation: false,
   worldMutation: true,
   visibility: false,
   pieces3D: false,

@@ -483,11 +483,15 @@ export const useGameStore = create<GameState>()((set, get) => ({
 
     const movedPieceIndex = updatedPieces.findIndex((p) => p.id === piece.id);
     if (movedPieceIndex !== -1) {
+      // Convert instance ID to board ID for attack boards
+      // E.g., 'KL6:0' -> 'BKL', 'QL2:180' -> 'WQL'
+      const boardId = instanceIdToBoardId(toLevel, state.attackBoardStates) || toLevel;
+
       updatedPieces[movedPieceIndex] = {
         ...piece,
         file: toFile,
         rank: toRank,
-        level: toLevel,
+        level: boardId,  // Use board ID instead of instance ID
         hasMoved: true,
       };
     }
