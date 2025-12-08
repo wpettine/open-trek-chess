@@ -796,7 +796,9 @@ export const useGameStore = create<GameState>()((set, get) => ({
     const fromPinId = state.attackBoardPositions[boardId];
     if (!fromPinId) return { allowed: false, reason: 'Unknown board' };
     if (fromPinId === toPinId) return { allowed: false, reason: 'Board is already at this position' };
-    const result = validateActivation({
+
+    // Check both rotation options - if either is valid, the pin is eligible
+    const identityResult = validateActivation({
       boardId,
       fromPinId,
       toPinId,
@@ -806,8 +808,29 @@ export const useGameStore = create<GameState>()((set, get) => ({
       attackBoardPositions: state.attackBoardPositions,
       attackBoardStates: state.attackBoardStates,
       currentTurn: state.currentTurn,
+      arrivalChoice: 'identity',
     });
-    return { allowed: result.isValid, reason: result.reason };
+
+    const rot180Result = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: false,
+      pieces: state.pieces,
+      world: state.world,
+      attackBoardPositions: state.attackBoardPositions,
+      attackBoardStates: state.attackBoardStates,
+      currentTurn: state.currentTurn,
+      arrivalChoice: 'rot180',
+    });
+
+    // Pin is eligible if either rotation option is valid
+    if (identityResult.isValid || rot180Result.isValid) {
+      return { allowed: true };
+    }
+
+    // Return the reason from one of the failed checks
+    return { allowed: false, reason: identityResult.reason || rot180Result.reason };
   },
 
   moveAttackBoard: (boardId: string, toPinId: string, rotate = false, arrivalChoice?: 'identity' | 'rot180') => {

@@ -324,7 +324,6 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
 
   const fileOffsetCells = toPin.fileOffset - fromPin.fileOffset;
   const rankOffsetCells = toPin.rankOffset - fromPin.rankOffset;
-  const destinationZHeight = toPin.zHeight;
 
   debugLog('worldMutation', `[validateVerticalShadow] Moving ${context.boardId} from ${context.fromPinId} to ${context.toPinId}`);
   debugLog('worldMutation', `[validateVerticalShadow] Passengers:`, passengerPieces.map(p => `${p.type}@(${p.file},${p.rank})`));
@@ -377,20 +376,24 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
 
       // Vertical shadow rule: any piece at the same (file, rank) blocks movement,
       // regardless of Z-height (per Meder Article 3.1c)
+      // This applies to both main boards (W, N, B) and attack boards
       if (pieceLevel === 'W' || pieceLevel === 'N' || pieceLevel === 'B') {
         return true;
       }
 
+      // For attack boards, also apply vertical shadow regardless of Z-height
+      // Example: a piece at z4QL2 blocks movement to z4QL5
       const piecePinId = context.attackBoardPositions[pieceLevel];
       if (!piecePinId) {
-        return true;
+        return true;  // Conservative: block if we can't determine the pin
       }
       const piecePin = PIN_POSITIONS[piecePinId];
       if (!piecePin) {
-        return true;
+        return true;  // Conservative: block if we can't find the pin
       }
-      const pieceZHeight = piecePin.zHeight;
-      return pieceZHeight === destinationZHeight;
+
+      // Vertical shadow applies regardless of Z-height
+      return true;
     });
 
     if (blockingPiece) {
