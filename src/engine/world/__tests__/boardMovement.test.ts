@@ -231,12 +231,24 @@ describe('Board Movement Validation', () => {
     });
 
     it('should reject movement when non-knight piece occupies destination square', () => {
+      // Piece on the attack board being moved
+      const passengerPiece: Piece = {
+        id: 'passenger-pawn',
+        type: 'pawn',
+        color: 'white',
+        file: 0,
+        rank: 0, // On QL1 at z0
+        level: 'WQL',
+        hasMoved: false,
+      };
+
+      // Blocking piece at destination
       const blockingPiece: Piece = {
         id: 'blocking-rook',
         type: 'rook',
-        color: 'white',
+        color: 'black',
         file: 0,
-        rank: 2,
+        rank: 4, // QL2 covers ranks 4-5, passenger would move to z4, blocked by this piece
         level: 'N',
         hasMoved: false,
       };
@@ -246,7 +258,7 @@ describe('Board Movement Validation', () => {
         fromPinId: 'QL1',
         toPinId: 'QL2',
         rotate: false,
-        pieces: [blockingPiece],
+        pieces: [passengerPiece, blockingPiece],
         world: mockWorld,
         attackBoardPositions: basePositions,
       };
@@ -282,12 +294,24 @@ describe('Board Movement Validation', () => {
     });
 
     it('should check all four destination squares for shadows', () => {
+      // Piece on the attack board being moved
+      const passengerPiece: Piece = {
+        id: 'passenger-rook',
+        type: 'rook',
+        color: 'white',
+        file: 1,
+        rank: 1, // On QL1 at a1
+        level: 'WQL',
+        hasMoved: false,
+      };
+
+      // Blocking piece at destination (tests the a5 square of QL2)
       const blockingPiece: Piece = {
         id: 'blocking-bishop',
         type: 'bishop',
         color: 'black',
         file: 1,
-        rank: 3,
+        rank: 5, // QL2 covers (0,4), (1,4), (0,5), (1,5) - this piece is at a5 which matches
         level: 'W',
         hasMoved: false,
       };
@@ -297,7 +321,7 @@ describe('Board Movement Validation', () => {
         fromPinId: 'QL1',
         toPinId: 'QL2',
         rotate: false,
-        pieces: [blockingPiece],
+        pieces: [passengerPiece, blockingPiece],
         world: mockWorld,
         attackBoardPositions: basePositions,
       };

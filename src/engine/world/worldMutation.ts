@@ -324,11 +324,19 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
   const destinationSquares = getBoardSquaresForBoardAtPin(context.boardId, context.toPinId);
   const destinationZHeight = toPin.zHeight;
 
+  debugLog('worldMutation', `[validateVerticalShadow] Moving ${context.boardId} from ${context.fromPinId} to ${context.toPinId}`);
+  debugLog('worldMutation', `[validateVerticalShadow] Destination squares:`, destinationSquares);
+  debugLog('worldMutation', `[validateVerticalShadow] Checking ${context.pieces.length} pieces for vertical shadow`);
+
   for (const square of destinationSquares) {
     const blockingPiece = context.pieces.find(p => {
       if (p.file !== square.file || p.rank !== square.rank) {
         return false;
       }
+
+      debugLog('worldMutation', `[validateVerticalShadow] Found piece at same (file,rank): ${p.type} at (${p.file}, ${p.rank}, ${p.level})`);
+      debugLog('worldMutation', `[validateVerticalShadow] Checking square (${square.file}, ${square.rank})`);
+
       
       if (p.type === 'knight') {
         return false;
@@ -339,10 +347,13 @@ function validateVerticalShadow(context: BoardMoveContext): BoardMoveValidation 
       }
       
       const pieceLevel = p.level;
+
+      // Vertical shadow rule: any piece at the same (file, rank) blocks movement,
+      // regardless of Z-height (per Meder Article 3.1c)
       if (pieceLevel === 'W' || pieceLevel === 'N' || pieceLevel === 'B') {
         return true;
       }
-      
+
       const piecePinId = context.attackBoardPositions[pieceLevel];
       if (!piecePinId) {
         return true;
