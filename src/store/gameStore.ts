@@ -838,12 +838,45 @@ export const useGameStore = create<GameState>()((set, get) => ({
     const fromPinId = state.attackBoardPositions[boardId];
     if (!fromPinId) return;
 
+    // If no arrivalChoice specified, automatically determine which option is valid
+    let finalArrivalChoice = arrivalChoice;
+    if (!finalArrivalChoice) {
+      const identityValid = validateActivation({
+        boardId,
+        fromPinId,
+        toPinId,
+        rotate,
+        pieces: state.pieces,
+        world: state.world,
+        attackBoardPositions: state.attackBoardPositions,
+        attackBoardStates: state.attackBoardStates,
+        currentTurn: state.currentTurn,
+        arrivalChoice: 'identity',
+      }).isValid;
+
+      const rot180Valid = validateActivation({
+        boardId,
+        fromPinId,
+        toPinId,
+        rotate,
+        pieces: state.pieces,
+        world: state.world,
+        attackBoardPositions: state.attackBoardPositions,
+        attackBoardStates: state.attackBoardStates,
+        currentTurn: state.currentTurn,
+        arrivalChoice: 'rot180',
+      }).isValid;
+
+      // Prefer identity if valid, otherwise use rot180
+      finalArrivalChoice = identityValid ? 'identity' : (rot180Valid ? 'rot180' : 'identity');
+    }
+
     debugLog('gameStore', '[moveAttackBoard] START', {
       boardId,           // e.g., 'WQL'
       fromPinId,         // e.g., 'QL1'
       toPinId,           // e.g., 'QL2'
       rotate,            // false
-      arrivalChoice,     // 'identity' or 'rot180'
+      arrivalChoice: finalArrivalChoice,     // 'identity' or 'rot180'
       currentTurn: state.currentTurn,
     });
 
@@ -875,7 +908,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       attackBoardPositions: state.attackBoardPositions,
       attackBoardStates: state.attackBoardStates,
       currentTurn: state.currentTurn,
-      arrivalChoice,
+      arrivalChoice: finalArrivalChoice,
     });
     debugLog('gameStore', '[moveAttackBoard] Validation:', validation);
     if (!validation.isValid) {
@@ -897,7 +930,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
         pieces: state.pieces,
         world: state.world,
         attackBoardPositions: state.attackBoardPositions,
-        arrivalChoice,
+        arrivalChoice: finalArrivalChoice,
       });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Attack board move failed';
