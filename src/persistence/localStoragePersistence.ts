@@ -199,6 +199,145 @@ export class LocalStoragePersistence implements GamePersistence {
       }
     }
 
+    const hasKingPawnAndBishops = index.some((e) => e.name === 'King, Pawn and Bishops');
+    if (!hasKingPawnAndBishops) {
+      const kingPawnAndBishopsPieces = [
+        {
+          id: 'white-king-0',
+          type: 'king',
+          color: 'white',
+          file: 4,
+          rank: 0,
+          level: 'WKL',
+          hasMoved: false,
+        },
+        {
+          id: 'black-king-0',
+          type: 'king',
+          color: 'black',
+          file: 4,
+          rank: 9,
+          level: 'BKL',
+          hasMoved: false,
+        },
+        {
+          id: 'white-pawn-0',
+          type: 'pawn',
+          color: 'white',
+          file: 1,
+          rank: 7,
+          level: 'B',
+          hasMoved: false,
+        },
+        {
+          id: 'white-pawn-1',
+          type: 'pawn',
+          color: 'white',
+          file: 2,
+          rank: 7,
+          level: 'B',
+          hasMoved: false,
+        },
+        {
+          id: 'black-pawn-0',
+          type: 'pawn',
+          color: 'black',
+          file: 1,
+          rank: 2,
+          level: 'W',
+          hasMoved: false,
+        },
+        {
+          id: 'black-pawn-1',
+          type: 'pawn',
+          color: 'black',
+          file: 2,
+          rank: 2,
+          level: 'W',
+          hasMoved: false,
+        },
+        {
+          id: 'white-bishop-0',
+          type: 'bishop',
+          color: 'white',
+          file: 2,
+          rank: 1,
+          level: 'W',
+          hasMoved: false,
+        },
+        {
+          id: 'white-bishop-1',
+          type: 'bishop',
+          color: 'white',
+          file: 3,
+          rank: 1,
+          level: 'W',
+          hasMoved: false,
+        },
+        {
+          id: 'black-bishop-0',
+          type: 'bishop',
+          color: 'black',
+          file: 2,
+          rank: 8,
+          level: 'B',
+          hasMoved: false,
+        },
+        {
+          id: 'black-bishop-1',
+          type: 'bishop',
+          color: 'black',
+          file: 3,
+          rank: 8,
+          level: 'B',
+          hasMoved: false,
+        },
+      ];
+      const now = nowIso();
+      const id = generateId();
+      const doc: PersistedGameState = {
+        version: SCHEMA_VERSION,
+        createdAt: now,
+        updatedAt: now,
+        id,
+        name: 'King, Pawn and Bishops',
+        payload: {
+          pieces: kingPawnAndBishopsPieces,
+          currentTurn: 'white',
+          isCheck: false,
+          isCheckmate: false,
+          isStalemate: false,
+          winner: null,
+          gameOver: false,
+          attackBoardPositions: {
+            WQL: 'QL1',
+            WKL: 'KL1',
+            BQL: 'QL6',
+            BKL: 'KL6',
+          },
+          attackBoardStates: {
+            WQL: { activeInstanceId: 'QL1:0' },
+            WKL: { activeInstanceId: 'KL1:0' },
+            BQL: { activeInstanceId: 'QL6:0' },
+            BKL: { activeInstanceId: 'KL6:0' },
+          },
+          trackStates: {
+            QL: { whiteBoardPin: 1, blackBoardPin: 6, whiteRotation: 0, blackRotation: 0 },
+            KL: { whiteBoardPin: 1, blackBoardPin: 6, whiteRotation: 0, blackRotation: 0 },
+          },
+          moveHistory: [],
+        },
+        integrity: { schemaVersion: SCHEMA_VERSION },
+        meta: { source: 'local' },
+      } as PersistedGameState;
+      const parsed = PersistedGameStateSchema.safeParse(doc);
+      if (parsed.success) {
+        localStorage.setItem(SAVE_KEY(id), JSON.stringify(doc));
+        upsertIndex({ id, name: doc.name, updatedAt: doc.updatedAt, source: 'local' });
+        index.push({ id, name: doc.name, updatedAt: doc.updatedAt, source: 'local' });
+      }
+    }
+
     const hasKingsAndQueens = index.some((e) => e.name === 'Kings and Queens');
     if (!hasKingsAndQueens) {
       const kingsAndQueensPieces = [
