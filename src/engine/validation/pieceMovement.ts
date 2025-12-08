@@ -537,11 +537,23 @@ export function validateKingMove(context: MoveValidationContext): MoveResult {
     return { valid: false, reason: 'king can only move one square' };
   }
 
-  // Note: Kings generally don't need vertical shadow checking because:
-  // 1. They can only move one square
-  // 2. Purely vertical movement is prohibited
-  // 3. Check detection (in checkDetection.ts) handles attacked squares
-  // If vertical shadow rules need to apply to kings in the future, add checks here
+  // Check if destination square has a piece on it (for capture)
+  const pieceAtDestination = allPieces.some((p) => {
+    const resolvedPieceLevel = resolveBoardId(p.level, attackBoardStates);
+    return (
+      p.file === toSquare.file &&
+      p.rank === toSquare.rank &&
+      resolvedPieceLevel === toLevel
+    );
+  });
+
+  // Per official Meder rules Article 3.1(c), vertical shadow blocking applies to all pieces
+  // except knights. Kings are NOT exempt - only knights can jump over vertical shadows.
+  // Vertical shadow rule only applies to EMPTY destination squares.
+  // If there's a piece at the destination (capture), vertical shadow doesn't matter.
+  if (!pieceAtDestination && isDestinationBlockedByVerticalShadow(toSquare, world, allPieces)) {
+    return { valid: false, reason: 'destination blocked by vertical shadow' };
+  }
 
   return { valid: true };
 }

@@ -219,7 +219,7 @@ describe('Vertical Shadow Blocking with Attack Board Pieces', () => {
   });
 
   describe('King', () => {
-    it('should allow king to move normally (kings are exempt from vertical shadow due to one-square movement)', () => {
+    it('should block king from moving to square with vertical shadow (per Meder rules Article 3.1(c))', () => {
       const world = createChessWorld();
       const pieces: Piece[] = [
         {
@@ -244,9 +244,9 @@ describe('Vertical Shadow Blocking with Attack Board Pieces', () => {
 
       const validMoves = getLegalMoves(pieces[0], world, pieces, attackBoardStates);
 
-      // King should be able to move to b3W even though there's a piece at b3N
-      // Kings only move one square and can move to adjacent levels
-      expect(validMoves.includes('b3W')).toBe(true);
+      // King should NOT be able to move to b3W because there's a piece at b3N (vertical shadow)
+      // Per official Meder rules, only knights are exempt from vertical shadow blocking
+      expect(validMoves.includes('b3W')).toBe(false);
     });
   });
 
