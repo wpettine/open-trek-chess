@@ -309,9 +309,9 @@ function validateQueensideCastle(context: CastleContext): CastleValidation {
     return { valid: false, reason: 'King is in check' };
   }
 
-  // Queenside castling: King goes to square BESIDE the rook
-  // Calculate the correct destination file
-  const kingDestFile = rook.file < king.file ? rook.file + 1 : rook.file - 1;
+  // Queenside castling: King and rook exchange positions across boards
+  // King goes to rook's file, rook goes to king's file
+  const kingDestFile = rook.file;
 
   const kingDestSquareId = `${fileToString(kingDestFile)}${backRank}${rookInstanceId}`;
   debugLog('castleValidation', `[validateQueensideCastle] King destination square ID: ${kingDestSquareId}`);

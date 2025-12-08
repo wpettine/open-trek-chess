@@ -23,7 +23,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -32,7 +32,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -49,10 +49,10 @@ describe('Castling Validation', () => {
 
       const validation = validateCastle(context);
       expect(validation.valid).toBe(true);
-      expect(validation.kingFrom).toEqual({ file: 0, rank: 0, level: 'QL1:0' });
-      expect(validation.kingTo).toEqual({ file: 1, rank: 0, level: 'QL1:0' });
-      expect(validation.rookFrom).toEqual({ file: 1, rank: 0, level: 'QL1:0' });
-      expect(validation.rookTo).toEqual({ file: 0, rank: 0, level: 'QL1:0' });
+      expect(validation.kingFrom).toEqual({ file: 0, rank: 0, level: 'WQL' });
+      expect(validation.kingTo).toEqual({ file: 1, rank: 0, level: 'WQL' });
+      expect(validation.rookFrom).toEqual({ file: 1, rank: 0, level: 'WQL' });
+      expect(validation.rookTo).toEqual({ file: 0, rank: 0, level: 'WQL' });
     });
 
     it('should reject if king has moved', () => {
@@ -68,7 +68,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: true,
         },
         {
@@ -77,7 +77,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -110,7 +110,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -119,7 +119,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: true,
         },
       ];
@@ -152,7 +152,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -161,7 +161,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -170,7 +170,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 0,
           rank: 1,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -203,7 +203,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -212,7 +212,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -221,7 +221,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 1,
           rank: 1,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -298,7 +298,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 4,
           rank: 9,
-          level: 'KL6:0',
+          level: 'BKL',
           hasMoved: false,
         },
         {
@@ -307,7 +307,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 5,
           rank: 9,
-          level: 'KL6:0',
+          level: 'BKL',
           hasMoved: false,
         },
       ];
@@ -339,7 +339,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 4,
           rank: 9,
-          level: 'KL6:0',
+          level: 'BKL',
           hasMoved: false,
         },
         {
@@ -348,7 +348,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 5,
           rank: 9,
-          level: 'KL6:0',
+          level: 'BKL',
           hasMoved: false,
         },
         {
@@ -392,7 +392,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 4,
           rank: 0,
-          level: 'KL1:0',
+          level: 'WKL',
           hasMoved: false,
         },
         {
@@ -401,7 +401,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -418,10 +418,10 @@ describe('Castling Validation', () => {
 
       const validation = validateCastle(context);
       expect(validation.valid).toBe(true);
-      expect(validation.kingFrom).toEqual({ file: 4, rank: 0, level: 'KL1:0' });
-      expect(validation.kingTo).toEqual({ file: 0, rank: 0, level: 'QL1:0' });
-      expect(validation.rookFrom).toEqual({ file: 0, rank: 0, level: 'QL1:0' });
-      expect(validation.rookTo).toEqual({ file: 4, rank: 0, level: 'KL1:0' });
+      expect(validation.kingFrom).toEqual({ file: 4, rank: 0, level: 'WKL' });
+      expect(validation.kingTo).toEqual({ file: 0, rank: 0, level: 'WQL' });
+      expect(validation.rookFrom).toEqual({ file: 0, rank: 0, level: 'WQL' });
+      expect(validation.rookTo).toEqual({ file: 4, rank: 0, level: 'WKL' });
     });
 
     it('should reject if boards not on opposite sides', () => {
@@ -437,7 +437,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 4,
           rank: 0,
-          level: 'KL1:0',
+          level: 'WKL',
           hasMoved: false,
         },
         {
@@ -446,7 +446,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 5,
           rank: 0,
-          level: 'KL1:0',
+          level: 'WKL',
           hasMoved: false,
         },
       ];
@@ -488,7 +488,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -521,7 +521,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 4,
           rank: 0,
-          level: 'KL1:0',
+          level: 'WKL',
           hasMoved: false,
         },
         {
@@ -530,7 +530,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -539,7 +539,7 @@ describe('Castling Validation', () => {
           color: 'black',
           file: 0,
           rank: 1,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -574,7 +574,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -583,7 +583,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
@@ -642,7 +642,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 0,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
         {
@@ -651,7 +651,7 @@ describe('Castling Validation', () => {
           color: 'white',
           file: 1,
           rank: 0,
-          level: 'QL1:0',
+          level: 'WQL',
           hasMoved: false,
         },
       ];
