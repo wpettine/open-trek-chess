@@ -92,13 +92,16 @@ export function validatePawnMove(context: MoveValidationContext): MoveResult {
     allPieces
   );
 
-  const enemyAtDestination = allPieces.some(
-    (p) =>
+  // Need to resolve piece levels (board IDs like "BQL") to instance IDs (like "QL5:0") for comparison
+  const enemyAtDestination = allPieces.some((p) => {
+    const resolvedPieceLevel = resolveBoardId(p.level, attackBoardStates);
+    return (
       p.file === toSquare.file &&
       p.rank === toSquare.rank &&
-      p.level === toLevel &&
+      resolvedPieceLevel === toLevel &&
       p.color !== piece.color
-  );
+    );
+  });
 
   // Diagonal capture
   if (Math.abs(fileChange) === 1 && rankChange === direction && enemyAtDestination) {
