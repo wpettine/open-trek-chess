@@ -3,13 +3,38 @@ import { validateBoardMove } from '../worldMutation';
 import type { BoardMoveContext } from '../worldMutation';
 import type { Piece } from '../../../store/gameStore';
 import { createChessWorld } from '../worldBuilder';
-import { PIN_POSITIONS } from '../pinPositions';
+import { ATTACK_OFFSET, PIN_POSITIONS } from '../pinPositions';
 import { ATTACK_BOARD_ADJACENCY, classifyDirection } from '../attackBoardAdjacency';
 
 describe('Attack Board adjacency (engine baseline, no MD dependency)', () => {
   const mockWorld = createChessWorld();
 
   const allPins = Object.keys(ATTACK_BOARD_ADJACENCY);
+
+  function isForwardToNextLevel(fromPin: string, toPin: string, controller: 'white' | 'black') {
+    const from = PIN_POSITIONS[fromPin];
+    const to = PIN_POSITIONS[toPin];
+    if (!from || !to) return false;
+
+    const sameTrack = fromPin.startsWith('QL') === toPin.startsWith('QL');
+    if (!sameTrack) return false;
+
+    const direction = classifyDirection(fromPin, toPin, controller);
+    if (direction !== 'forward') return false;
+
+    const zLevels = [0, 8, 16];
+    const fromZIndex = zLevels.indexOf(from.zHeight - ATTACK_OFFSET);
+    const toZIndex = zLevels.indexOf(to.zHeight - ATTACK_OFFSET);
+    if (fromZIndex === -1 || toZIndex === -1) return false;
+
+    const levelDiff = controller === 'white'
+      ? toZIndex - fromZIndex
+      : fromZIndex - toZIndex;
+    if (levelDiff !== 1) return false;
+
+    const rankDistance = Math.abs((to.rankOffset + 0.5) - (from.rankOffset + 0.5));
+    return rankDistance <= 4;
+  }
 
   function positionsAvoiding(toPin: string, fromPin: string): Record<string, string> {
     const choose = (candidates: string[]) => candidates.find(p => p !== toPin && p !== fromPin) || candidates[0];
@@ -41,7 +66,9 @@ describe('Attack Board adjacency (engine baseline, no MD dependency)', () => {
         };
 
         const res = validateBoardMove(ctx);
-        const expectedAllowed = allowedByEngine.has(toPin);
+        const expectedAllowed =
+          allowedByEngine.has(toPin) ||
+          isForwardToNextLevel(fromPin, toPin, 'white');
         expect(res.isValid).toBe(expectedAllowed);
       }
     }
@@ -58,7 +85,7 @@ describe('Attack Board adjacency (engine baseline, no MD dependency)', () => {
         type: 'pawn',
         color: 'white',
         file: baseFile,
-        rank: pin.rankOffset / 2,
+        rank: pin.rankOffset,
         level: 'WQL',
         hasMoved: false,
       };

@@ -197,10 +197,8 @@ describe('checkDetection', () => {
         pieces
       );
 
-      expect(legalMoves.length).toBeGreaterThan(0);
-      legalMoves.forEach((move) => {
-        expect(move.startsWith('b')).toBe(true);
-      });
+      // Bishop is pinned on the king's file; no legal moves should be returned
+      expect(legalMoves.length).toBe(0);
     });
 
     it('should allow all moves when piece is not pinned', () => {

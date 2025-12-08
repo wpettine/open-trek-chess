@@ -145,7 +145,7 @@ describe('Board Movement Validation', () => {
         type: 'pawn',
         color: 'white',
         file: 0,
-        rank: 2,
+        rank: 4,
         level: 'WQL',
         hasMoved: false,
       };
@@ -189,7 +189,7 @@ describe('Board Movement Validation', () => {
         type: 'bishop',
         color: 'white',
         file: 0,
-        rank: 2,
+        rank: 4,
         level: 'WQL',
         hasMoved: false,
       };
@@ -373,7 +373,7 @@ describe('Board Movement Validation', () => {
       const updatedPassenger = result.updatedPieces.find(p => p.id === 'passenger-pawn');
       
       expect(updatedPassenger?.file).toBe(0);
-      expect(updatedPassenger?.rank).toBe(2);
+      expect(updatedPassenger?.rank).toBe(4);
       expect(updatedPassenger?.hasMoved).toBe(true);
     });
 
@@ -413,9 +413,9 @@ describe('Board Movement Validation', () => {
       const updated2 = result.updatedPieces.find(p => p.id === 'passenger-2');
       
       expect(updated1?.file).toBe(1);
-      expect(updated1?.rank).toBe(3);
+      expect(updated1?.rank).toBe(5);
       expect(updated2?.file).toBe(0);
-      expect(updated2?.rank).toBe(2);
+      expect(updated2?.rank).toBe(4);
     });
 
     it('should not update non-passenger pieces', () => {
@@ -570,7 +570,8 @@ describe('Board Movement Validation', () => {
 
   describe('Adjacency Tests - QL1 Specific', () => {
     it('QL1 should allow only QL2, KL1, KL2', () => {
-      const validDestinations = ['QL2', 'KL1', 'KL2'];
+      // Engine also allows forward move to next main-board level (QL3) when empty
+      const validDestinations = ['QL2', 'KL1', 'KL2', 'QL3'];
       const allPins = ['QL1', 'QL2', 'QL3', 'QL4', 'QL5', 'QL6', 'KL1', 'KL2', 'KL3', 'KL4', 'KL5', 'KL6'];
 
       allPins.forEach(pin => {

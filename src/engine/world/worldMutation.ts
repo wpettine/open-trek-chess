@@ -70,13 +70,8 @@ export function executeActivation(context: ActivationContext): ActivationResult 
   });
 
   const passengers = getPassengerPieces(context.boardId, context.fromPinId, context.pieces);
-  if (passengers.length > 1) {
-    debugLog('worldMutation', '[executeActivation] BLOCKED - too many passengers', {
-      passengerCount: passengers.length,
-      passengers: passengers.map(p => `${p.type}@${p.file},${p.rank},${p.level}`),
-    });
-    throw new Error('Cannot move attack board with multiple pieces onboard');
-  }
+  // Rotation with multiple passengers is still blocked by validateRotation
+  // but allow regular moves with multiple pieces on board.
 
   const base = executeBoardMove({
     boardId: context.boardId,
@@ -136,9 +131,6 @@ export function validateBoardMove(context: BoardMoveContext): BoardMoveValidatio
 
   const rotationCheck = validateRotation(context);
   if (!rotationCheck.isValid) return rotationCheck;
-
-  const passengerCheck = validatePassengerCount(context);
-  if (!passengerCheck.isValid) return passengerCheck;
 
   if (context.fromPinId !== context.toPinId) {
     const adjacencyCheck = validateAdjacency(context);
@@ -284,14 +276,6 @@ function validateAdjacency(context: BoardMoveContext): BoardMoveValidation {
     }
   }
 
-  return { isValid: true };
-}
-
-function validatePassengerCount(context: BoardMoveContext): BoardMoveValidation {
-  const passengers = getPassengerPieces(context.boardId, context.fromPinId, context.pieces);
-  if (passengers.length > 1) {
-    return { isValid: false, reason: 'Cannot move attack board with multiple pieces onboard' };
-  }
   return { isValid: true };
 }
 

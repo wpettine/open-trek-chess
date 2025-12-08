@@ -318,6 +318,13 @@ describe('moveAttackBoard() Integration Tests', () => {
   });
 
   it('should handle multiple sequential moves correctly', () => {
+    // Clear passengers on QL/KL boards to avoid vertical shadow conflicts
+    const initialPieces = useStore.getState().pieces;
+    const clearedPieces = initialPieces.filter(
+      (p) => p.level !== 'WQL' && p.level !== 'BQL'
+    );
+    useStore.setState({ pieces: clearedPieces });
+
     // Move 1: WQL from QL1 to QL2
     useStore.getState().moveAttackBoard('WQL', 'QL2');
     let state = useStore.getState();
