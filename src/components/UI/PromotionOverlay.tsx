@@ -42,6 +42,7 @@ export function PromotionOverlay() {
   if (!promotionPending) return null;
 
   const piece = pieces.find(p => p.id === promotionPending.pieceId);
+  if (!piece) return null;
   const pieceColor = piece?.color || 'white';
   const isForced = promotionPending.isForced;
 

@@ -15,6 +15,13 @@ export function GameStatus() {
   const deferredPromotions = useGameStore(state => state.deferredPromotions);
   const errorMessage = useGameStore(state => state.errorMessage);
   const clearErrorMessage = useGameStore(state => state.clearErrorMessage);
+  const pieces = useGameStore(state => state.pieces);
+
+  const promotionPieceExists = promotionPending
+    ? pieces.some(p => p.id === promotionPending.pieceId)
+    : false;
+  const showPromotionPending = promotionPending && promotionPieceExists;
+  const promotionAlert = showPromotionPending ? promotionPending : undefined;
 
   return (
     <>
@@ -76,15 +83,15 @@ export function GameStatus() {
         </div>
       )}
 
-      {promotionPending && (
-        <div className={`game-status-alert promotion ${promotionPending.isForced ? 'forced' : ''}`}>
+      {promotionAlert && (
+        <div className={`game-status-alert promotion ${promotionAlert.isForced ? 'forced' : ''}`}>
           <LcarsPanel>
             <LcarsBand
               label="PAWN PROMOTION"
-              color={promotionPending.isForced ? 'var(--lcars-gold)' : 'var(--lcars-cyan)'}
+              color={promotionAlert.isForced ? 'var(--lcars-gold)' : 'var(--lcars-cyan)'}
             />
             <div className="alert-content">
-              {promotionPending.isForced ? 'Forced promotion required!' : 'Pawn promotion available'}
+              {promotionAlert.isForced ? 'Forced promotion required!' : 'Pawn promotion available'}
             </div>
           </LcarsPanel>
         </div>

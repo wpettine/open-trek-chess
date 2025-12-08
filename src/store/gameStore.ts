@@ -481,6 +481,12 @@ export const useGameStore = create<GameState>()((set, get) => ({
 
     const updatedPieces = state.pieces.filter((p) => p.id !== capturedPiece?.id);
 
+    const clearedPromotionPending =
+      state.promotionPending?.pieceId === capturedPiece?.id ? undefined : state.promotionPending;
+    const clearedDeferredPromotions = state.deferredPromotions.filter(
+      (d) => d.pieceId !== capturedPiece?.id
+    );
+
     const movedPieceIndex = updatedPieces.findIndex((p) => p.id === piece.id);
     if (movedPieceIndex !== -1) {
       // Convert instance ID to board ID for attack boards
@@ -540,8 +546,9 @@ export const useGameStore = create<GameState>()((set, get) => ({
           set({
             pieces: updatedPiecesWithPromotion,
             moveHistory: [...state.moveHistory, move],
+            promotionPending: clearedPromotionPending,
             deferredPromotions: [
-              ...state.deferredPromotions,
+              ...clearedDeferredPromotions,
               {
                 pieceId: piece.id,
                 squareId: toSquare.id,
@@ -569,6 +576,8 @@ export const useGameStore = create<GameState>()((set, get) => ({
             selectedSquareId: null,
             highlightedSquareIds: [],
             castleDestinations: [],
+            promotionPending: clearedPromotionPending,
+            deferredPromotions: clearedDeferredPromotions,
           });
 
           // Trigger promotion UI (turn will change after promotion completes)
@@ -603,6 +612,8 @@ export const useGameStore = create<GameState>()((set, get) => ({
       selectedSquareId: null,
       highlightedSquareIds: [],
       castleDestinations: [],
+      promotionPending: clearedPromotionPending,
+      deferredPromotions: clearedDeferredPromotions,
       isCheck: checkStatus,
       isCheckmate: checkmateStatus,
       isStalemate: stalemateStatus,
