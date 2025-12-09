@@ -1,4 +1,4 @@
-# Open Tri-Dimensional Chess
+# Opensource Tri-Dimensional Chess
 
 ![](./public/Kirk_and_Spock_Playing_Chess.webp)
 
