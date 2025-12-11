@@ -69,10 +69,7 @@ export function executeActivation(context: ActivationContext): ActivationResult 
     arrivalChoice: context.arrivalChoice,
   });
 
-  const passengers = getPassengerPieces(context.boardId, context.fromPinId, context.pieces);
-  // Rotation with multiple passengers is still blocked by validateRotation
-  // but allow regular moves with multiple pieces on board.
-
+  // Note: Multiple passengers are blocked by validatePassengerCount in validateActivation
   const base = executeBoardMove({
     boardId: context.boardId,
     fromPinId: context.fromPinId,
@@ -129,6 +126,9 @@ export function validateBoardMove(context: BoardMoveContext): BoardMoveValidatio
   const turnCheck = validateTurn(context);
   if (!turnCheck.isValid) return turnCheck;
 
+  const passengerCountCheck = validatePassengerCount(context);
+  if (!passengerCountCheck.isValid) return passengerCountCheck;
+
   const rotationCheck = validateRotation(context);
   if (!rotationCheck.isValid) return rotationCheck;
 
@@ -145,6 +145,16 @@ export function validateBoardMove(context: BoardMoveContext): BoardMoveValidatio
 
   const kingSafetyCheck = validateKingSafety(context);
   if (!kingSafetyCheck.isValid) return kingSafetyCheck;
+
+  return { isValid: true };
+}
+
+function validatePassengerCount(context: BoardMoveContext): BoardMoveValidation {
+  // Attack board movement is only allowed with 0 or 1 passengers
+  const passengerPieces = getPassengerPieces(context.boardId, context.fromPinId, context.pieces);
+  if (passengerPieces.length > 1) {
+    return { isValid: false, reason: 'Cannot move attack board with more than 1 piece on board' };
+  }
 
   return { isValid: true };
 }

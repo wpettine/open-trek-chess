@@ -532,7 +532,7 @@ describe('Board Movement Validation', () => {
 
       const result = validateBoardMove(context);
       expect(result.isValid).toBe(false);
-      expect(result.reason).toContain('Cannot rotate with more than 1 piece');
+      expect(result.reason).toContain('more than 1 piece');
     });
 
     it('should allow movement with rotation when only 1 piece', () => {

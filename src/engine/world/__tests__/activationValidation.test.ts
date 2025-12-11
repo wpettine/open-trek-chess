@@ -389,7 +389,7 @@ describe('activation validation (king safety / check detection)', () => {
     // Rooks on attack board but no king
     const pieces: Piece[] = [
       { id: 'wr1', type: 'rook', color: 'white', file: 0, rank: 0, level: boardId, hasMoved: false },
-      { id: 'wr2', type: 'rook', color: 'white', file: 1, rank: 1, level: boardId, hasMoved: false },
+      // Only 1 piece on board - attack boards can only move with 0 or 1 passengers
       // Black pieces threatening the destination
       { id: 'bp1', type: 'pawn', color: 'black', file: 1, rank: 2, level: 'W', hasMoved: false },
     ];
@@ -405,7 +405,7 @@ describe('activation validation (king safety / check detection)', () => {
       currentTurn: 'white'
     });
 
-    // Should be allowed - no king on board to worry about
+    // Should be allowed - no king on board to worry about, and only 1 passenger
     expect(res.isValid).toBe(true);
   });
 
@@ -503,5 +503,137 @@ describe('activation validation (king safety / check detection)', () => {
     // Should be blocked - king would be in check after rotation
     expect(res.isValid).toBe(false);
     expect(res.reason).toContain('check');
+  });
+});
+
+describe('activation validation (passenger count)', () => {
+  it('allows attack board movement with 0 passengers', () => {
+    const world = createChessWorld();
+    const boardId = 'WQL';
+    const fromPinId = 'QL1';
+    const toPinId = 'QL2';
+
+    // Empty board
+    const pieces: Piece[] = [];
+
+    const res = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: false,
+      pieces,
+      world,
+      attackBoardPositions: { WQL: fromPinId, WKL: 'KL1', BQL: 'QL6', BKL: 'KL6' },
+      currentTurn: 'white'
+    });
+
+    expect(res.isValid).toBe(true);
+  });
+
+  it('allows attack board movement with 1 passenger', () => {
+    const world = createChessWorld();
+    const boardId = 'WQL';
+    const fromPinId = 'QL1';
+    const toPinId = 'QL2';
+
+    // One piece on board
+    const pieces: Piece[] = [
+      { id: 'wp1', type: 'pawn', color: 'white', file: 0, rank: 0, level: boardId, hasMoved: false },
+    ];
+
+    const res = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: false,
+      pieces,
+      world,
+      attackBoardPositions: { WQL: fromPinId, WKL: 'KL1', BQL: 'QL6', BKL: 'KL6' },
+      currentTurn: 'white'
+    });
+
+    expect(res.isValid).toBe(true);
+  });
+
+  it('blocks attack board movement with 2 passengers', () => {
+    const world = createChessWorld();
+    const boardId = 'WQL';
+    const fromPinId = 'QL1';
+    const toPinId = 'QL2';
+
+    // Two pieces on board
+    const pieces: Piece[] = [
+      { id: 'wp1', type: 'pawn', color: 'white', file: 0, rank: 0, level: boardId, hasMoved: false },
+      { id: 'wr1', type: 'rook', color: 'white', file: 1, rank: 1, level: boardId, hasMoved: false },
+    ];
+
+    const res = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: false,
+      pieces,
+      world,
+      attackBoardPositions: { WQL: fromPinId, WKL: 'KL1', BQL: 'QL6', BKL: 'KL6' },
+      currentTurn: 'white'
+    });
+
+    expect(res.isValid).toBe(false);
+    expect(res.reason).toContain('more than 1 piece');
+  });
+
+  it('blocks attack board movement with 3+ passengers', () => {
+    const world = createChessWorld();
+    const boardId = 'WQL';
+    const fromPinId = 'QL1';
+    const toPinId = 'QL2';
+
+    // Three pieces on board
+    const pieces: Piece[] = [
+      { id: 'wp1', type: 'pawn', color: 'white', file: 0, rank: 0, level: boardId, hasMoved: false },
+      { id: 'wr1', type: 'rook', color: 'white', file: 1, rank: 1, level: boardId, hasMoved: false },
+      { id: 'wq1', type: 'queen', color: 'white', file: 0, rank: 1, level: boardId, hasMoved: false },
+    ];
+
+    const res = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: false,
+      pieces,
+      world,
+      attackBoardPositions: { WQL: fromPinId, WKL: 'KL1', BQL: 'QL6', BKL: 'KL6' },
+      currentTurn: 'white'
+    });
+
+    expect(res.isValid).toBe(false);
+    expect(res.reason).toContain('more than 1 piece');
+  });
+
+  it('blocks attack board rotation with 2 passengers', () => {
+    const world = createChessWorld();
+    const boardId = 'WQL';
+    const fromPinId = 'QL1';
+    const toPinId = 'QL1'; // Same pin, just rotating
+
+    // Two pieces on board
+    const pieces: Piece[] = [
+      { id: 'wp1', type: 'pawn', color: 'white', file: 0, rank: 0, level: boardId, hasMoved: false },
+      { id: 'wr1', type: 'rook', color: 'white', file: 1, rank: 1, level: boardId, hasMoved: false },
+    ];
+
+    const res = validateActivation({
+      boardId,
+      fromPinId,
+      toPinId,
+      rotate: true, // Attempting rotation
+      pieces,
+      world,
+      attackBoardPositions: { WQL: fromPinId, WKL: 'KL1', BQL: 'QL6', BKL: 'KL6' },
+      currentTurn: 'white'
+    });
+
+    expect(res.isValid).toBe(false);
+    expect(res.reason).toContain('more than 1 piece');
   });
 });

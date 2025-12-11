@@ -1,7 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { create } from 'zustand';
 import { createChessWorld } from '../../engine/world/worldBuilder';
-import { createInitialPieces } from '../../engine/initialSetup';
 import { getInitialPinPositions } from '../../engine/world/pinPositions';
 import { executeActivation, validateActivation } from '../../engine/world/worldMutation';
 import { setVisibleInstances } from '../../engine/world/visibility';
@@ -20,9 +19,25 @@ interface TestGameState {
 }
 
 function createTestStore() {
+  // Create pieces with only 0-1 per attack board (so they can move)
+  // Starting position has 4 pieces per attack board, which blocks movement
+  const testPieces: Piece[] = [
+    // WQL: 1 piece (can move)
+    { id: 'wql-pawn', type: 'pawn', color: 'white', file: 0, rank: 0, level: 'WQL', hasMoved: false },
+    // WKL: 1 piece (can move)
+    { id: 'wkl-king', type: 'king', color: 'white', file: 4, rank: 0, level: 'WKL', hasMoved: false },
+    // BQL: 1 piece (can move)
+    { id: 'bql-pawn', type: 'pawn', color: 'black', file: 0, rank: 8, level: 'BQL', hasMoved: false },
+    // BKL: 1 piece (can move)
+    { id: 'bkl-king', type: 'king', color: 'black', file: 4, rank: 9, level: 'BKL', hasMoved: false },
+    // Some pieces on main boards
+    { id: 'w-rook', type: 'rook', color: 'white', file: 1, rank: 1, level: 'W', hasMoved: false },
+    { id: 'b-rook', type: 'rook', color: 'black', file: 1, rank: 8, level: 'B', hasMoved: false },
+  ];
+
   return create<TestGameState>()((set, get) => ({
     world: createChessWorld(),
-    pieces: createInitialPieces(),
+    pieces: testPieces,
     attackBoardPositions: getInitialPinPositions(),
     attackBoardStates: {
       WQL: { activeInstanceId: 'QL1:0' },
